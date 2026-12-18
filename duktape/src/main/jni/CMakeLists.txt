@@ -8,4 +8,6 @@ file(GLOB_RECURSE duktape_SRC
 
 add_library(duktape SHARED ${duktape_SRC})
 
-target_link_libraries(duktape)
+# 16 KB ELF segment alignment, required for Android 15+ devices with 16 KB pages
+# (NDK r28+ does this by default; needed explicitly with older NDKs).
+target_link_libraries(duktape "-Wl,-z,max-page-size=16384")
