@@ -1,6 +1,7 @@
 apply plugin: 'com.android.library'
 
 android {
+  namespace 'com.squareup.duktape'
   compileSdkVersion rootProject.ext.compileSdkVersion
   buildToolsVersion rootProject.ext.buildToolsVersion
 
@@ -53,7 +54,7 @@ dependencies {
 
 task sourcesJar(type: Jar) {
   from android.sourceSets.main.java.srcDirs
-  classifier = 'sources'
+  archiveClassifier = 'sources'
 }
 
 task javadoc(type: Javadoc) {
@@ -62,7 +63,7 @@ task javadoc(type: Javadoc) {
 }
 
 task javadocJar(type: Jar, dependsOn: javadoc) {
-  classifier = 'javadoc'
+  archiveClassifier = 'javadoc'
   from javadoc.destinationDir
 }
 
